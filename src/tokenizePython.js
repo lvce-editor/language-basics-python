@@ -88,8 +88,7 @@ const RE_LINE_COMMENT = /^#/
 const RE_KEYWORD =
   /^(?:__debug__|match|case|AttributeError|ConnectionAbortedError|PendingDeprecationWarning|ModuleNotFoundError|SystemExit|Warning|Exception|BaseException|Ellipsis|yield|with|while|try|true|True|return|raise|pass|or|NotImplemented|not|nonlocal|None|lambda|is|in|import|if|global|from|for|finally|False|false|except|else|elif|del|def|continue|class|break|await|async|assert|as|and)\b/
 const RE_VARIABLE_NAME = /^[_a-zA-Z][a-zA-Z\d_]*/
-const RE_NUMERIC =
-  /^((0(x|X)[0-9a-fA-F]*)|(([0-9]+\.?[0-9]*)|(\.[0-9]+))((e|E)(\+|-)?[0-9]+)?)\b/
+const RE_NUMERIC = /^((0(x|X)[0-9a-fA-F]*)|(([0-9]+\.?[0-9]*)|(\.[0-9]+))((e|E)(\+|-)?[0-9]+)?)\b/
 const RE_PUNCTUATION = /^[\(\)\{\}:,\+\-\*&=\/\\\[\]!\.<>%\|\~@^]+/
 const RE_FUNCTION_CALL_NAME = /^[\w]+(?=\s*\()/
 const RE_DECORATOR = /^@[\w]+/
@@ -268,14 +267,10 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_TRIPLE_DOUBLE_QUOTE))) {
           token = TokenType.Punctuation
           state = State.TopLevelContent
-        } else if (
-          (next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES))
-        ) {
+        } else if ((next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES))) {
           token = TokenType.String
           state = State.InsideTripleDoubleQuoteString
-        } else if (
-          (next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON))
-        ) {
+        } else if ((next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON))) {
           token = TokenType.String
           state = State.InsideTripleDoubleQuoteString
         } else {
@@ -286,14 +281,10 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_TRIPLE_SINGLE_QUOTE))) {
           token = TokenType.Punctuation
           state = State.TopLevelContent
-        } else if (
-          (next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_SINGLE_QUOTES))
-        ) {
+        } else if ((next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_SINGLE_QUOTES))) {
           token = TokenType.String
           state = State.InsideTripleSingleQuoteString
-        } else if (
-          (next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON))
-        ) {
+        } else if ((next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON))) {
           next
           token = TokenType.String
           state = State.InsideTripleSingleQuoteString
