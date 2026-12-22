@@ -92,9 +92,9 @@ const RE_NUMERIC = /^((0(x|X)[0-9a-fA-F]*)|(([0-9]+\.?[0-9]*)|(\.[0-9]+))((e|E)(
 const RE_PUNCTUATION = /^[\(\)\{\}:,\+\-\*&=\/\\\[\]!\.<>%\|\~@^]+/
 const RE_FUNCTION_CALL_NAME = /^[\w]+(?=\s*\()/
 const RE_DECORATOR = /^@[\w]+/
-const RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES = /.*(?=""")/s
-const RE_TRIPLE_QUOTED_STRING_CONTENT_SINGLE_QUOTES = /.*(?=''')/s
-const RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON = /.*/s
+const RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES = /^.*(?=""")/s
+const RE_TRIPLE_QUOTED_STRING_CONTENT_SINGLE_QUOTES = /^.*(?=''')/s
+const RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON = /^.*/s
 const RE_STRING_ESCAPE = /^\\./
 const RE_BACKSLASH = /^\\/
 const RE_TRIPLE_SINGLE_QUOTE = /^'{3}/
